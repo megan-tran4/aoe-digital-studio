@@ -10,33 +10,127 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ActivesRouteImport } from './routes/actives'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as FundraisingLeaderboardRouteImport } from './routes/fundraising-leaderboard'
+import { Route as RecruitmentRouteImport } from './routes/recruitment'
+import { Route as RecruitmentFamilyTreesRouteImport } from './routes/recruitment.family-trees'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivesRoute = ActivesRouteImport.update({
+  id: '/actives',
+  path: '/actives',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FundraisingLeaderboardRoute = FundraisingLeaderboardRouteImport.update({
+  id: '/fundraising-leaderboard',
+  path: '/fundraising-leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecruitmentRoute = RecruitmentRouteImport.update({
+  id: '/recruitment',
+  path: '/recruitment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecruitmentFamilyTreesRoute = RecruitmentFamilyTreesRouteImport.update({
+  id: '/family-trees',
+  path: '/family-trees',
+  getParentRoute: () => RecruitmentRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/actives': typeof ActivesRoute
+  '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
+  '/fundraising-leaderboard': typeof FundraisingLeaderboardRoute
+  '/recruitment': typeof RecruitmentRouteWithChildren
+  '/recruitment/family-trees': typeof RecruitmentFamilyTreesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/actives': typeof ActivesRoute
+  '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
+  '/fundraising-leaderboard': typeof FundraisingLeaderboardRoute
+  '/recruitment': typeof RecruitmentRouteWithChildren
+  '/recruitment/family-trees': typeof RecruitmentFamilyTreesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/actives': typeof ActivesRoute
+  '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
+  '/fundraising-leaderboard': typeof FundraisingLeaderboardRoute
+  '/recruitment': typeof RecruitmentRouteWithChildren
+  '/recruitment/family-trees': typeof RecruitmentFamilyTreesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/actives'
+    | '/contact'
+    | '/events'
+    | '/fundraising-leaderboard'
+    | '/recruitment'
+    | '/recruitment/family-trees'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/actives'
+    | '/contact'
+    | '/events'
+    | '/fundraising-leaderboard'
+    | '/recruitment'
+    | '/recruitment/family-trees'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/actives'
+    | '/contact'
+    | '/events'
+    | '/fundraising-leaderboard'
+    | '/recruitment'
+    | '/recruitment/family-trees'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ActivesRoute: typeof ActivesRoute
+  ContactRoute: typeof ContactRoute
+  EventsRoute: typeof EventsRoute
+  FundraisingLeaderboardRoute: typeof FundraisingLeaderboardRoute
+  RecruitmentRoute: typeof RecruitmentRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +142,78 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actives': {
+      id: '/actives'
+      path: '/actives'
+      fullPath: '/actives'
+      preLoaderRoute: typeof ActivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fundraising-leaderboard': {
+      id: '/fundraising-leaderboard'
+      path: '/fundraising-leaderboard'
+      fullPath: '/fundraising-leaderboard'
+      preLoaderRoute: typeof FundraisingLeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recruitment': {
+      id: '/recruitment'
+      path: '/recruitment'
+      fullPath: '/recruitment'
+      preLoaderRoute: typeof RecruitmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recruitment/family-trees': {
+      id: '/recruitment/family-trees'
+      path: '/family-trees'
+      fullPath: '/recruitment/family-trees'
+      preLoaderRoute: typeof RecruitmentFamilyTreesRouteImport
+      parentRoute: typeof RecruitmentRoute
+    }
   }
 }
 
+interface RecruitmentRouteChildren {
+  RecruitmentFamilyTreesRoute: typeof RecruitmentFamilyTreesRoute
+}
+
+const RecruitmentRouteChildren: RecruitmentRouteChildren = {
+  RecruitmentFamilyTreesRoute: RecruitmentFamilyTreesRoute,
+}
+
+const RecruitmentRouteWithChildren = RecruitmentRoute._addFileChildren(
+  RecruitmentRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ActivesRoute: ActivesRoute,
+  ContactRoute: ContactRoute,
+  EventsRoute: EventsRoute,
+  FundraisingLeaderboardRoute: FundraisingLeaderboardRoute,
+  RecruitmentRoute: RecruitmentRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

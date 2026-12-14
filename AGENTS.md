@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Use TanStack Start file routes with shared React presentational components and typed content in `src/lib/site-data.ts`; the site is a client-rendered reference clone with no backend dependency.
